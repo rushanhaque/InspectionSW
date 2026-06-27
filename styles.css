@@ -506,6 +506,68 @@ dialog.dialog-fallback {
   .camera-capture-icon { width: 58px; min-height: 58px; height: 58px; }
 }
 
+/* ===== Contact Developer Button ===== */
+.contact-dev-btn {
+  width: min(100%, 420px);
+  min-height: var(--touch-min);
+  background: transparent;
+  border: 1.5px solid var(--line);
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  letter-spacing: 0.02em;
+  -webkit-tap-highlight-color: transparent;
+}
+.contact-dev-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
+
+/* ===== Contact Dialog ===== */
+.contact-dialog {
+  display: none; width: min(100vw - 28px, 440px);
+  border: 0; border-radius: var(--radius); padding: 0; overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+.contact-dialog[open] { display: block; }
+.contact-dialog::backdrop { background: rgba(0,0,0,0.55); backdrop-filter: blur(2px); }
+.contact-shell {
+  background: var(--panel); padding: 28px 24px 24px;
+  display: grid; gap: 12px; position: relative;
+}
+.contact-close-btn {
+  position: absolute; right: 12px; top: 12px;
+  width: 36px; height: 36px; min-height: 36px;
+  border-radius: 50%; border: 1px solid var(--line);
+  background: var(--field); color: var(--text);
+  font-size: 0.9rem; font-weight: 700; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; padding: 0;
+}
+.contact-close-btn:hover { background: var(--primary-soft); border-color: var(--primary); }
+.contact-icon {
+  font-size: 2.2rem; text-align: center; line-height: 1;
+}
+.contact-title {
+  margin: 0; font-size: 1.2rem; color: var(--text);
+  font-family: Arial, sans-serif; font-weight: bold; text-align: center;
+}
+.contact-desc {
+  margin: 0; font-size: 0.88rem; color: var(--muted);
+  line-height: 1.6; text-align: center;
+}
+.contact-actions { display: grid; gap: 10px; margin-top: 6px; }
+.contact-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; min-height: var(--touch-min); border-radius: 8px;
+  font-size: 0.9rem; font-weight: 700; text-decoration: none;
+  padding: 0 16px; cursor: pointer; transition: all 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.contact-btn.primary-button { background: var(--primary); color: #fff; border: 1.5px solid transparent; }
+.contact-btn.primary-button:hover { background: var(--primary-hover); }
+.contact-btn.secondary-button { border: 1.5px solid var(--line); background: var(--panel); color: var(--text); }
+.contact-btn.secondary-button:hover { border-color: var(--primary); background: var(--primary-soft); }
+
 /* ── Reduced motion: respect the OS "Reduce Motion" accessibility setting ──
    The full-screen shutter flash and sliding transitions can cause discomfort
    for motion-sensitive users. Keep fades (opacity) so feedback is still visible,

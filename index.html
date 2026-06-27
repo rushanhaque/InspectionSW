@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="Oliver McInroy & Co. — manufacturing quality inspection: checklists, photo evidence, signatures and PDF reports." />
-    <meta name="theme-color" content="#2d3748" />
+    <meta name="description" content="Inspection Demo — manufacturing quality inspection: checklists, photo evidence, signatures and PDF reports." />
+    <meta name="theme-color" content="#0d2b5e" />
     <meta name="color-scheme" content="light" />
-    <title>Oliver McInroy &amp; Co. — Quality Inspection</title>
+    <title>Inspection Demo — Quality Inspection</title>
 
     <!-- PWA / installable -->
     <link rel="manifest" href="manifest.webmanifest" />
@@ -25,7 +25,7 @@
       <!-- ===== Header ===== -->
       <header class="app-header">
         <div class="header-brand">
-          <h2 class="company-name">Oliver McInroy &amp; Co.</h2>
+          <h2 class="company-name">Inspection Demo</h2>
           <p class="eyebrow">Manufacturing Quality Check</p>
         </div>
         <nav class="header-nav">
@@ -170,6 +170,10 @@
           <button class="primary-button" id="finish-inspection" type="button">Generate Report &amp; Finish</button>
         </div>
         <p class="status-message" id="photo-status" role="status" aria-live="polite"></p>
+
+        <div class="form-actions" style="margin-top: 12px;">
+          <button class="contact-dev-btn" id="contact-dev-btn" type="button">Contact Developer</button>
+        </div>
       </section>
 
       <!-- ===== History Screen ===== -->
@@ -180,6 +184,9 @@
           <p class="inspection-summary">Previous quality checks stored on this device.</p>
         </div>
         <div class="history-list" id="history-list"></div>
+        <div class="form-actions" style="margin-top: 24px;">
+          <button class="contact-dev-btn" id="contact-dev-btn-history" type="button">Contact Developer</button>
+        </div>
       </section>
 
     </main>
@@ -243,6 +250,24 @@
             <button class="primary-button" id="annotation-save" type="button">Save Annotation</button>
           </div>
         </footer>
+      </div>
+    </dialog>
+
+    <!-- ===== Contact Developer Dialog ===== -->
+    <dialog class="contact-dialog" id="contact-dialog">
+      <div class="contact-shell">
+        <button class="contact-close-btn" id="contact-close" type="button" aria-label="Close">✕</button>
+        <div class="contact-icon" aria-hidden="true">💬</div>
+        <h3 class="contact-title">Technical Support</h3>
+        <p class="contact-desc">For technical assistance, bug fixes, system maintenance, or feature upgrades, please contact the developer directly. We are committed to ensuring your software operates seamlessly.</p>
+        <div class="contact-actions">
+          <a class="primary-button contact-btn" href="mailto:rushanulhaque@gmail.com">
+            <span>✉</span> rushanulhaque@gmail.com
+          </a>
+          <a class="secondary-button contact-btn" href="tel:+917668047608">
+            <span>📞</span> +91 76680 47608
+          </a>
+        </div>
       </div>
     </dialog>
 

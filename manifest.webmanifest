@@ -1,13 +1,13 @@
 {
-  "name": "Oliver McInroy & Co. — Quality Inspection",
-  "short_name": "QC Inspection",
+  "name": "Inspection Demo — Quality Inspection",
+  "short_name": "Inspection Demo",
   "description": "Manufacturing quality inspection: checklists, photo evidence, signatures and PDF reports.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#e4e7eb",
-  "theme_color": "#2d3748",
+  "background_color": "#f0f5fb",
+  "theme_color": "#0d2b5e",
   "lang": "en",
   "categories": ["business", "productivity", "utilities"],
   "icons": [

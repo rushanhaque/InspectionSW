@@ -982,7 +982,7 @@ async function buildInspectionPdf(report, options) {
   if (!JsPDF) throw new Error("PDF engine not loaded");
 
   const brand = {
-    companyName: "Oliver McInroy & Co.",
+    companyName: "Inspection Demo",
     inspectorDept: "Quality Assurance Division",
     address: "Prem Nagar Industrial Area, Kanth Road, Moradabad, UP-244001, India",
   };
@@ -1686,6 +1686,31 @@ function init() {
   if (!cameraSupported() && !window.isSecureContext) {
     // Heads-up once, but the native-camera fallback still works.
     console.info("Insecure context: in-app camera disabled; native camera will be used.");
+  }
+
+  // ---- Contact Developer dialog ----
+  const contactDialog = document.getElementById("contact-dialog");
+  const contactClose = document.getElementById("contact-close");
+
+  function openContactDialog() {
+    if (contactDialog) openDialogSafely(contactDialog);
+  }
+
+  ["contact-dev-btn", "contact-dev-btn-history"].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (btn) btn.addEventListener("click", openContactDialog);
+  });
+
+  if (contactClose) {
+    contactClose.addEventListener("click", () => {
+      if (contactDialog) closeDialogSafely(contactDialog);
+    });
+  }
+
+  if (contactDialog) {
+    contactDialog.addEventListener("click", (e) => {
+      if (e.target === contactDialog) closeDialogSafely(contactDialog);
+    });
   }
 }
 
