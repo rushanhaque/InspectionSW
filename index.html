@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Oliver McInroy & Co. — manufacturing quality inspection: checklists, photo evidence, signatures and PDF reports." />
+    <meta name="theme-color" content="#2d3748" />
+    <meta name="color-scheme" content="light" />
+    <title>Oliver McInroy &amp; Co. — Quality Inspection</title>
+
+    <!-- PWA / installable -->
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="QC Inspection" />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+
+      <!-- ===== Header ===== -->
+      <header class="app-header">
+        <div class="header-brand">
+          <h2 class="company-name">Oliver McInroy &amp; Co.</h2>
+          <p class="eyebrow">Manufacturing Quality Check</p>
+        </div>
+        <nav class="header-nav">
+          <button id="btn-new-inspection" class="nav-btn active" type="button">New</button>
+          <button id="btn-view-history" class="nav-btn" type="button">History</button>
+        </nav>
+      </header>
+
+      <!-- ===== Entry Screen ===== -->
+      <section class="inspection-panel" id="entry-screen" aria-labelledby="page-title">
+        <div class="panel-header">
+          <p class="eyebrow">New Inspection</p>
+          <h1 id="page-title">Product Details</h1>
+        </div>
+
+        <form class="inspection-form" id="inspection-form">
+
+          <!-- Product Info -->
+          <div class="form-card">
+            <p class="form-card-title">Information</p>
+            <div class="field-group">
+              <label for="product-name">Product name</label>
+              <input id="product-name" name="productName" type="text" placeholder="Enter product name" autocomplete="off" required />
+            </div>
+            <div class="field-group" style="margin-top: 10px;">
+              <label for="product-number">SKU number</label>
+              <input id="product-number" name="productNumber" type="text" placeholder="Enter SKU number" autocomplete="off" autocapitalize="characters" required />
+            </div>
+            <div class="field-group" style="margin-top: 10px;">
+              <label for="inspector-name">Inspector name</label>
+              <input id="inspector-name" name="inspectorName" type="text" placeholder="Enter inspector name" autocomplete="name" required />
+            </div>
+          </div>
+
+          <!-- Buyer Details -->
+          <div class="form-card">
+            <p class="form-card-title">Buyer Details</p>
+            <div class="time-grid">
+              <div class="field-group">
+                <label for="buyer-name">Buyer name</label>
+                <input id="buyer-name" name="buyerName" type="text" placeholder="Enter buyer name" autocomplete="off" />
+              </div>
+              <div class="field-group">
+                <label for="po-number">PO No.</label>
+                <input id="po-number" name="poNumber" type="text" placeholder="Enter PO number" autocomplete="off" autocapitalize="characters" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Inspection Setup -->
+          <div class="form-card">
+            <p class="form-card-title">Inspection Setup</p>
+            <div class="time-grid">
+              <div class="field-group">
+                <label>Inspection Type</label>
+                <div class="segmented-control">
+                  <input type="radio" id="type-inline" name="inspectionType" value="Inline" required>
+                  <label for="type-inline">Inline</label>
+                  <input type="radio" id="type-midline" name="inspectionType" value="Midline">
+                  <label for="type-midline">Midline</label>
+                  <input type="radio" id="type-final" name="inspectionType" value="Final">
+                  <label for="type-final">Final</label>
+                </div>
+              </div>
+              <div class="field-group">
+                <label>Inspection Result</label>
+                <div class="segmented-control pass-fail">
+                  <input type="radio" id="result-pass" name="inspectionResult" value="Pass" required>
+                  <label for="result-pass">✔ Pass</label>
+                  <input type="radio" id="result-fail" name="inspectionResult" value="Fail">
+                  <label for="result-fail">✘ Fail</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="time-grid timestamp-aql-grid" style="margin-top: 14px;">
+              <div class="field-group">
+                <label>Inspection Timestamp</label>
+                <div class="timestamp-inputs">
+                  <input id="inspection-date" name="inspectionDate" type="date" readonly required aria-label="Inspection date" />
+                  <input id="inspection-time" name="inspectionTime" type="time" readonly required aria-label="Inspection time" />
+                  <button type="button" id="edit-time-btn" class="edit-time-btn" aria-label="Edit date and time">✎</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="aql">AQL Level</label>
+                <div class="select-wrapper">
+                  <select id="aql" name="aql" required>
+                    <option value="1.0">1.0</option>
+                    <option value="1.5">1.5</option>
+                    <option value="2.5" selected>2.5</option>
+                    <option value="4.0">4.0</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <input id="inspection-iso" name="inspectionIsoTimestamp" type="hidden" />
+        </form>
+        <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- ===== Checklist Screen ===== -->
+      <section class="inspection-panel checklist-screen" id="checklist-screen" aria-labelledby="checklist-title">
+        <div class="panel-header">
+          <p class="eyebrow">Final Verification</p>
+          <h1 id="checklist-title">Checklist</h1>
+          <p class="inspection-summary" id="inspection-summary"></p>
+        </div>
+
+        <div class="checklist-status-bar">
+          <p class="status-message" id="checklist-status" role="status" aria-live="polite">0 of 8 items completed.</p>
+        </div>
+
+        <form class="checklist-form" id="checklist-form">
+          <!-- Dynamically generated checklist rows -->
+        </form>
+      </section>
+
+      <!-- ===== Photo Screen ===== -->
+      <section class="inspection-panel photo-screen" id="photo-screen" aria-labelledby="photo-title">
+        <div class="panel-header">
+          <p class="eyebrow">Visual Evidence</p>
+          <h1 id="photo-title">Photo Evidence</h1>
+          <p class="inspection-summary">Capture and attach images for each category.</p>
+        </div>
+        <div class="photo-groups" id="photo-groups"></div>
+
+        <div class="signature-section" style="margin-top: 24px;">
+          <h2 class="section-subtitle">Inspector Signature</h2>
+          <p class="section-desc">Sign in the box below to authorize this quality check.</p>
+          <div class="signature-pad-wrapper">
+            <canvas id="signature-canvas" width="460" height="140"></canvas>
+            <div class="signature-actions">
+              <button class="secondary-button" id="clear-signature" type="button">Clear Signature</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions" style="margin-top: 24px;">
+          <button class="primary-button" id="finish-inspection" type="button">Generate Report &amp; Finish</button>
+        </div>
+        <p class="status-message" id="photo-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- ===== History Screen ===== -->
+      <section class="inspection-panel history-screen" id="history-screen" aria-labelledby="history-title" style="display: none;">
+        <div class="panel-header">
+          <p class="eyebrow">Records Log</p>
+          <h1 id="history-title">Inspection History</h1>
+          <p class="inspection-summary">Previous quality checks stored on this device.</p>
+        </div>
+        <div class="history-list" id="history-list"></div>
+      </section>
+
+    </main>
+
+    <!-- Hidden native-camera input (fallback for devices where the in-app camera is blocked) -->
+    <input type="file" id="native-camera-input" accept="image/*" capture="environment" style="display:none" aria-hidden="true" tabindex="-1" />
+
+    <!-- ===== Camera Dialog ===== -->
+    <dialog class="camera-dialog" id="camera-dialog">
+      <div class="camera-shell">
+        <button class="camera-close-icon" id="camera-cancel" type="button" aria-label="Close camera">✕</button>
+        <video id="camera-preview" autoplay playsinline muted></video>
+        <canvas id="camera-canvas" hidden></canvas>
+        <div class="camera-flash" id="camera-flash" aria-hidden="true"></div>
+        <div class="camera-actions">
+          <button class="camera-capture-icon" id="camera-capture" type="button" aria-label="Capture image">
+            <span class="camera-icon-lens"></span>
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ===== Report Result Dialog ===== -->
+    <dialog class="report-dialog" id="report-dialog">
+      <div class="report-shell">
+        <div class="report-icon" aria-hidden="true">✓</div>
+        <h3 class="report-title" id="report-title">Report Generated</h3>
+        <p class="report-desc" id="report-desc">Your inspection report has been created.</p>
+        <div class="report-actions">
+          <button class="primary-button" id="report-download" type="button">Download / Share PDF</button>
+          <button class="secondary-button" id="report-done" type="button">Done</button>
+        </div>
+        <p class="report-hint" id="report-hint" role="status" aria-live="polite"></p>
+      </div>
+    </dialog>
+
+    <!-- ===== Annotation Dialog ===== -->
+    <dialog class="annotation-dialog" id="annotation-dialog">
+      <div class="annotation-shell">
+        <button class="annotation-close-btn" id="annotation-close" type="button" aria-label="Close editor">✕</button>
+        <h3 class="annotation-title">Annotate Defect</h3>
+        <div class="annotation-body">
+          <div class="canvas-container">
+            <canvas id="annotation-canvas"></canvas>
+          </div>
+        </div>
+        <footer class="annotation-footer">
+          <div class="brush-controls">
+            <div class="color-picker" aria-label="Select brush color">
+              <button type="button" class="brush-color-btn active" data-color="#e74c3c" style="background-color: #e74c3c;" title="Red - Defect"></button>
+              <button type="button" class="brush-color-btn" data-color="#f1c40f" style="background-color: #f1c40f;" title="Yellow - Warning"></button>
+              <button type="button" class="brush-color-btn" data-color="#2ecc71" style="background-color: #2ecc71;" title="Green - OK"></button>
+            </div>
+            <div class="brush-size-group">
+              <label for="brush-size">Size:</label>
+              <input type="range" id="brush-size" min="2" max="20" value="6" />
+            </div>
+          </div>
+          <div class="annotation-actions">
+            <button class="secondary-button" id="annotation-clear" type="button">Reset</button>
+            <button class="primary-button" id="annotation-save" type="button">Save Annotation</button>
+          </div>
+        </footer>
+      </div>
+    </dialog>
+
+    <!-- Global toast for non-blocking messages -->
+    <div class="toast" id="toast" role="alert" aria-live="assertive" hidden></div>
+
+    <!-- jsPDF: local copy first (works offline / blocked CDN), CDN as fallback -->
+    <script src="vendor/jspdf.umd.min.js"></script>
+    <script>
+      if (!window.jspdf) {
+        var _s = document.createElement("script");
+        _s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+        _s.crossOrigin = "anonymous";
+        document.head.appendChild(_s);
+      }
+    </script>
+    <script src="app.js"></script>
+  </body>
+</html>
