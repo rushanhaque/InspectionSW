@@ -63,6 +63,7 @@ img { display: block; max-width: 100%; }
 }
 .nav-btn:hover { background: rgba(255,255,255,0.22); color: #fff; }
 .nav-btn.active { background: rgba(255,255,255,0.95); color: var(--primary); border-color: transparent; }
+.nav-icon-btn { width: 44px; min-width: 44px; padding: 0; font-size: 1.1rem; flex-shrink: 0; }
 
 /* ===== Section Panels ===== */
 .inspection-panel { width: 100%; padding: 16px 12px 24px; }
@@ -505,23 +506,6 @@ dialog.dialog-fallback {
   .inspection-panel { padding: 12px 12px 20px; }
   .camera-capture-icon { width: 58px; min-height: 58px; height: 58px; }
 }
-
-/* ===== Contact Developer Button ===== */
-.contact-dev-btn {
-  width: min(100%, 420px);
-  min-height: var(--touch-min);
-  background: transparent;
-  border: 1.5px solid var(--line);
-  color: var(--muted);
-  font-size: 0.88rem;
-  font-weight: 700;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.18s ease;
-  letter-spacing: 0.02em;
-  -webkit-tap-highlight-color: transparent;
-}
-.contact-dev-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
 
 /* ===== Contact Dialog ===== */
 .contact-dialog {

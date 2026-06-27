@@ -1696,10 +1696,8 @@ function init() {
     if (contactDialog) openDialogSafely(contactDialog);
   }
 
-  ["contact-dev-btn", "contact-dev-btn-history"].forEach((id) => {
-    const btn = document.getElementById(id);
-    if (btn) btn.addEventListener("click", openContactDialog);
-  });
+  const contactDevBtn = document.getElementById("contact-dev-btn");
+  if (contactDevBtn) contactDevBtn.addEventListener("click", openContactDialog);
 
   if (contactClose) {
     contactClose.addEventListener("click", () => {
