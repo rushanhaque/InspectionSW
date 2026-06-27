@@ -1,7 +1,7 @@
 /* Service worker — offline app shell for the Quality Inspection app.
    Bump CACHE_VERSION whenever any cached file changes to force an update. */
 
-const CACHE_VERSION = "qc-inspection-v5";
+const CACHE_VERSION = "qc-inspection-v6";
 
 // Essential shell — install is all-or-nothing for these. If any fails to fetch
 // (e.g. a transient 502 mid-deploy), the new SW is discarded and the previous

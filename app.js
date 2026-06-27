@@ -410,8 +410,8 @@ function buildPhotoGroups() {
           <div class="photo-actions" style="display: flex; gap: 8px; flex-wrap: wrap;">
             <button class="secondary-button photo-add" data-photo-trigger="${index}" type="button" style="flex: 1; min-width: 110px; min-height: 44px;">Camera</button>
             <label class="secondary-button photo-upload" style="flex: 1; min-width: 110px; min-height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; gap: 6px; font-weight: 700;">
-              Upload
-              <input type="file" accept="image/*" multiple data-photo-upload="${index}" style="display: none;" />
+              Gallery
+              <input type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/*" multiple data-photo-upload="${index}" style="display: none;" />
             </label>
           </div>
           <div class="photo-list" data-photo-list="${index}"></div>
@@ -556,6 +556,7 @@ if (nativeCameraInput) {
       const dataUrl = await readFileAsDataURL(file);
       const compressed = await compressImage(dataUrl, 1200, 0.7);
       addPhotoToGroup(groupId, compressed);
+      playShutterSound();
       setPhotoStatus("Picture captured and saved in app.");
     } catch (e) {
       console.error("Native capture failed:", e);
@@ -574,10 +575,23 @@ async function openCameraForGroup(groupId) {
     return;
   }
 
-  // Permission was already denied this session → don't re-prompt, use native.
+  // Permission was denied this session — but live-check the Permissions API first,
+  // because the user may have granted it in browser settings since we last tried.
+  // If the API isn't available, reset the flag and let getUserMedia decide.
   if (cameraPermissionDenied) {
-    openNativeCamera(groupId);
-    return;
+    if (navigator.permissions && navigator.permissions.query) {
+      try {
+        const ps = await navigator.permissions.query({ name: "camera" });
+        if (ps.state === "denied") { openNativeCamera(groupId); return; }
+        if (ps.state === "granted") cameraPermissionDenied = false;
+        // state === "prompt" → fall through and let getUserMedia ask again
+      } catch (e) {
+        cameraPermissionDenied = false; // API error — try getUserMedia anyway
+      }
+    } else {
+      cameraPermissionDenied = false; // No Permissions API — always try getUserMedia
+    }
+    if (cameraPermissionDenied) { openNativeCamera(groupId); return; }
   }
 
   // No in-app camera available → go straight to the native camera.
@@ -984,7 +998,6 @@ async function buildInspectionPdf(report, options) {
   const brand = {
     companyName: "Inspection Demo",
     inspectorDept: "Quality Assurance Division",
-    address: "Prem Nagar Industrial Area, Kanth Road, Moradabad, UP-244001, India",
   };
 
   const doc = new JsPDF({ unit: "mm", format: "a4" });
@@ -993,13 +1006,13 @@ async function buildInspectionPdf(report, options) {
   const width = right - left;
   let y = 14;
 
-  doc.setFillColor(55, 65, 81); doc.rect(0, 0, 210, 34, "F");
+  doc.setFillColor(13, 43, 94); doc.rect(0, 0, 210, 28, "F");
   doc.setTextColor(255, 255, 255);
-  doc.setFont("helvetica", "bold"); doc.setFontSize(18); doc.text(brand.companyName, left, 16);
+  doc.setFont("helvetica", "bold"); doc.setFontSize(18); doc.text(brand.companyName, left, 14);
   doc.setFont("helvetica", "normal"); doc.setFontSize(10);
-  doc.text(brand.inspectorDept, left, 23); doc.text(brand.address, left, 29);
+  doc.text(brand.inspectorDept, left, 22);
 
-  y = 42;
+  y = 36;
   doc.setTextColor(31, 41, 55); doc.setDrawColor(209, 213, 219); doc.setFillColor(243, 244, 246);
   doc.roundedRect(left, y, width, 49, 2, 2, "FD");
   doc.setFont("helvetica", "bold"); doc.setFontSize(12); doc.text("Inspection Snapshot", left + 4, y + 7);
